@@ -6,10 +6,6 @@ terraform {
       source  = "hashicorp/aws"
       version = "~>6.0"
     }
-    random = {
-      source  = "hashicorp/random"
-      version = "~>3.8"
-    }
   }
 
   backend "s3" {
@@ -32,5 +28,16 @@ provider "aws" {
       Environment = "management"
       Repository  = "secure-aws-cloud-security-engineering"
     }
+  }
+}
+
+provider "aws" {
+  alias = "workload_dev"
+
+  region = var.region
+
+  assume_role {
+    role_arn     = "arn:aws:iam::${aws_organizations_account.workload_dev.id}:role/OrganizationAccountAccessRole"
+    session_name = "CROSS_ACC_TEST"
   }
 }

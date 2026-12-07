@@ -1,0 +1,8 @@
+# Copy this file to terraform.tfvars and replace the placeholder values.
+# terraform.tfvars is gitignored; this example file is committed on purpose.
+
+# Root email addresses for the member accounts. 
+# Each must be unique across all of AWS. A plus-addressed alias of a mailbox you control works.
+
+log_archive_email  = "you+log-archive@example.com"
+workload_dev_email = "you+workload-dev@example.com"
